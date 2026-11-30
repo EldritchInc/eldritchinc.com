@@ -1,0 +1,224 @@
+---
+// A YouTube video that loads only when a visitor presses play.
+// Until then the page shows a poster drawn here, so nothing is requested
+// from Google. The player comes from youtube-nocookie.com.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  id: string;
+  title: string;
+  durationLabel?: string;
+  // Optional local thumbnail (e.g. src/assets/video/*.jpg). Without one,
+  // a branded poster is drawn instead.
+  poster?: ImageMetadata;
+  class?: string;
+}
+
+const { id, title, durationLabel, poster, class: className } = Astro.props;
+const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+---
+
+<figure class:list={["video", className]}>
+  <div class="video-frame" data-video-frame data-embed={embedUrl} data-title={title}>
+    <button class="video-play" type="button" aria-label={`Play video: ${title}`}>
+      {
+        poster ? (
+          <Image class="video-poster" src={poster} alt="" widths={[640, 960, 1280]} sizes="(max-width: 900px) 100vw, 720px" />
+        ) : (
+          <span class="video-drawn" aria-hidden="true">
+            <svg class="video-lines" viewBox="0 0 640 360" preserveAspectRatio="none">
+              <path d="M660 10 C 520 70, 560 170, 440 220 S 300 320, 340 380" />
+              <path d="M660 60 C 540 120, 580 210, 470 260 S 360 340, 400 400" />
+              <path d="M660 170 C 570 200, 530 250, 560 300 S 500 380, 420 390" />
+            </svg>
+            <span class="video-title">{title.split(" | ")[0]}</span>
+            <span class="video-brand">Azathoth</span>
+          </span>
+        )
+      }
+      <span class="video-button" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
+      </span>
+      {durationLabel && <span class="video-duration" aria-hidden="true">{durationLabel}</span>}
+    </button>
+  </div>
+
+  <figcaption>
+    <span>{title}</span>
+    <a href={watchUrl} target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
+  </figcaption>
+</figure>
+
+<style>
+  .video {
+    margin: 0;
+  }
+
+  .video-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(185, 227, 201, 0.16);
+    border-radius: 12px;
+    background: var(--color-deep);
+  }
+
+  .video-frame :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-play {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .video-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-drawn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    background:
+      radial-gradient(circle at 75% 30%, rgba(185, 227, 201, 0.12), transparent 55%),
+      var(--color-deep);
+    text-align: left;
+  }
+
+  .video-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .video-lines path {
+    fill: none;
+    stroke: var(--color-signal);
+    stroke-width: 1.2;
+    opacity: 0.22;
+  }
+
+  .video-title {
+    position: relative;
+    max-width: 80%;
+    color: var(--color-surface);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .video-brand {
+    position: relative;
+    margin-top: 0.6rem;
+    color: var(--color-signal);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .video-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: clamp(3.75rem, 9vw, 5rem);
+    height: clamp(3.75rem, 9vw, 5rem);
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-signal);
+    box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.6);
+    transform: translate(-50%, -50%);
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .video-button svg {
+    width: 42%;
+    height: 42%;
+    margin-left: 8%;
+    fill: var(--color-deep);
+  }
+
+  .video-play:hover .video-button,
+  .video-play:focus-visible .video-button {
+    background: var(--color-signal-hover);
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  .video-duration {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.55rem;
+    background: rgba(12, 26, 19, 0.8);
+    color: var(--color-surface);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.9rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  figcaption a {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  figcaption a:hover,
+  figcaption a:focus-visible {
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  type GtagWindow = Window & { gtag?: (...args: unknown[]) => void };
+
+  document.querySelectorAll<HTMLElement>("[data-video-frame]").forEach((frame) => {
+    const button = frame.querySelector("button");
+    button?.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = frame.dataset.embed ?? "";
+      iframe.title = frame.dataset.title ?? "Video";
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.replaceChildren(iframe);
+      iframe.focus();
+      // Recorded only if the visitor accepted analytics.
+      (window as GtagWindow).gtag?.("event", "video_play", { video_title: iframe.title });
+    });
+  });
+</script>

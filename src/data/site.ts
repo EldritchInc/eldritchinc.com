@@ -47,6 +47,19 @@ export const forms = {
 export const releaseUrl = (tag: string) =>
   `https://github.com/EldritchInc/azathoth/releases/tag/${tag}`;
 
+// YouTube videos shown on the site. Each loads only when a visitor presses play.
+export const videos = {
+  buildWorkflow: {
+    id: "MJJ-piHNyPs",
+    title: "Build an AI Workflow in 10 Minutes (Open Source, Any Model) | Azathoth",
+    description:
+      "Install Azathoth and build an AI workflow in about ten minutes: open source, on any model. Shown on Azathoth 1.6.",
+    duration: "PT10M",
+    durationLabel: "10 min",
+    uploaded: "2026-11-29",
+  },
+} as const;
+
 export const ui = {
   pypiName: "azathoth-ui",
   pypiUrl: "https://pypi.org/project/azathoth-ui/",
