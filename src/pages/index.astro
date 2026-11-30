@@ -1,8 +1,9 @@
 ---
 import Lifecycle from "../components/Lifecycle.astro";
 import Tendrils from "../components/Tendrils.astro";
+import VideoEmbed from "../components/VideoEmbed.astro";
 import Layout from "../layouts/Layout.astro";
-import { azathoth, site } from "../data/site";
+import { azathoth, site, videos } from "../data/site";
 
 const loop = [
   {
@@ -375,6 +376,13 @@ const audiences = [
       </div>
 
       <div class="install">
+        <VideoEmbed
+          class="home-video"
+          id={videos.buildWorkflow.id}
+          title={videos.buildWorkflow.title}
+          durationLabel={videos.buildWorkflow.durationLabel}
+        />
+
         <div class="command" aria-label="Install command">
           <code>pip install {azathoth.pypiName}</code>
         </div>
@@ -576,6 +584,10 @@ const audiences = [
 
   .agents .actions {
     gap: 2rem;
+  }
+
+  .install :global(.home-video) {
+    margin-bottom: 2rem;
   }
 
   .install .actions {
