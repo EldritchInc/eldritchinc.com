@@ -376,13 +376,21 @@ const softwareSchema = {
     <div class="site-container hero-inner">
       <p class="eyebrow eyebrow-light">Azathoth {azathoth.version} · a shared Azathoth your team works on</p>
 
-      <h1 class="display">Build AI workflows you can see.</h1>
+      <h1 class="display">
+        Rigorous thinking
+        <span class="signal">for intuition machines.</span>
+      </h1>
 
       <p class="lede">
-        Azathoth is an open-source engine for AI workflows. Describe the
-        steps, choose the models, and it runs them, records every step,
-        benchmarks them and makes them cheaper. Now you can do all of it in a
-        graph on your own machine.
+        Models are brilliant guessers. Azathoth is an open-source engine that
+        turns them into workflows that reason in steps, check their work and
+        keep the evidence, with a person deciding what ships. Build, run and
+        benchmark them in a graph on your own machine.
+      </p>
+
+      <p class="lede lede-second">
+        Structure makes AI more capable. That's why the structure should be
+        visible, measured and yours to control.
       </p>
 
       <div class="actions">
@@ -1145,6 +1153,10 @@ const softwareSchema = {
 
   .hero .lede {
     max-width: 820px;
+  }
+
+  .hero .lede-second {
+    margin-top: 1rem;
   }
 
   .hero :global(.hero-shot) {
