@@ -2,8 +2,9 @@
 import { render } from "astro:content";
 import EarlyAccessForm from "../../components/EarlyAccessForm.astro";
 import ReleaseNotesForm from "../../components/ReleaseNotesForm.astro";
+import VideoEmbed from "../../components/VideoEmbed.astro";
 import Layout from "../../layouts/Layout.astro";
-import { azathoth, releaseUrl, site } from "../../data/site";
+import { azathoth, releaseUrl, site, videos } from "../../data/site";
 import { formatDate, getPosts, postUrl, type Post } from "../../lib/news";
 
 export async function getStaticPaths() {
@@ -17,12 +18,14 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, description, date, release, install, earlyAccess, video, videoLabel } =
+const { title, description, date, release, install, earlyAccess, video, videoLabel, youtube } =
   post.data;
+const youtubeVideo =
+  youtube && youtube in videos ? videos[youtube as keyof typeof videos] : undefined;
 const isoDate = date.toISOString().slice(0, 10);
 const url = new URL(postUrl(post), Astro.site).toString();
 
-const schema = {
+const article = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: title,
@@ -44,6 +47,24 @@ const schema = {
     logo: new URL("/favicon.png", Astro.site).toString(),
   },
 };
+
+const schema = youtubeVideo
+  ? [
+      article,
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: youtubeVideo.title,
+        description: youtubeVideo.description,
+        uploadDate: youtubeVideo.uploaded,
+        duration: youtubeVideo.duration,
+        thumbnailUrl: `https://i.ytimg.com/vi/${youtubeVideo.id}/maxresdefault.jpg`,
+        contentUrl: `https://www.youtube.com/watch?v=${youtubeVideo.id}`,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${youtubeVideo.id}`,
+        publisher: { "@type": "Organization", name: site.name, url: site.url },
+      },
+    ]
+  : article;
 ---
 
 <Layout title={title} description={description} type="article" schema={schema}>
@@ -58,6 +79,17 @@ const schema = {
         <h1>{title}</h1>
         <p class="lede">{description}</p>
       </header>
+
+      {
+        youtubeVideo && (
+          <VideoEmbed
+            class="post-youtube"
+            id={youtubeVideo.id}
+            title={youtubeVideo.title}
+            durationLabel={youtubeVideo.durationLabel}
+          />
+        )
+      }
 
       <div class="post-body">
         <Content />
@@ -195,6 +227,10 @@ const schema = {
     padding: 0.1em 0.35em;
     background: #e9ece6;
     font-size: 0.9em;
+  }
+
+  header + :global(.post-youtube) {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
 
   .post-video {
