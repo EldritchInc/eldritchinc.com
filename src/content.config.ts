@@ -20,6 +20,9 @@ const news = defineCollection({
     // the post shows nothing in its place.
     video: z.string().url().optional(),
     videoLabel: z.string().optional(),
+    // A YouTube video from site.ts's `videos`, shown at the top of the post
+    // (click to play) and described in its structured data, e.g. "buildWorkflow".
+    youtube: z.string().optional(),
   }),
 });
 
