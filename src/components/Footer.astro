@@ -6,6 +6,7 @@ import { azathoth, mcp, site, ui } from "../data/site";
   <div class="site-container footer-inner">
     <div class="footer-brand">
       <strong>Eldritch, Inc.</strong>
+      <p class="footer-tagline">{site.tagline}</p>
       <p>Cheaper AI workflows, with the evidence to prove quality held.</p>
       <a class="footer-cta" href={site.booking} target="_blank" rel="noreferrer">
         {site.bookingLabel} <span aria-hidden="true">↗</span>
@@ -67,6 +68,17 @@ import { azathoth, mcp, site, ui } from "../data/site";
     margin: 0.5rem 0 1.25rem;
     color: var(--color-muted);
     font-size: 0.95rem;
+  }
+
+  .footer-brand .footer-tagline {
+    margin: 0.6rem 0 0;
+    color: var(--color-accent);
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .footer-brand .footer-tagline + p {
+    margin-top: 0.35rem;
   }
 
   .footer-cta {
