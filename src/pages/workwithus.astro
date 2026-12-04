@@ -162,7 +162,7 @@ const faqs = [
   },
   {
     q: "Our security team won't let data leave our account.",
-    a: "Azathoth runs in your own environment, and with Amazon Bedrock it calls models you've approved in your own AWS account. Its records stay in your own database and storage. Tools only receive the credentials they explicitly declare, and traces never carry content.",
+    a: "Azathoth runs in your own environment. It can call models you've approved in your own AWS account through Amazon Bedrock, or run models on your own hardware through Ollama or a server you run yourself, so nothing leaves your machines. Its records stay in your own database and storage. Tools only receive the credentials they explicitly declare, and traces never carry content.",
   },
   {
     q: "Can our AI agents use this?",
@@ -186,7 +186,7 @@ const faqs = [
   },
   {
     q: "What if we're not on AWS?",
-    a: "Azathoth runs anywhere Python or containers run, with SQLite or PostgreSQL, and reaches hundreds of models through OpenRouter. A CloudFormation template for AWS is included; end-to-end AWS validation is in progress.",
+    a: "Azathoth runs anywhere Python or containers run, with SQLite or PostgreSQL, and reaches 11 model providers: OpenRouter, the Vercel AI Gateway, Anthropic, OpenAI, Google, Mistral, xAI and NanoGPT, as well as Bedrock and models on your own hardware. A CloudFormation template for AWS is included; end-to-end AWS validation is in progress.",
   },
   {
     q: "Who owns what at the end?",
