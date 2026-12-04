@@ -51,6 +51,33 @@ const newRows = [
   },
 ];
 
+const reach17 = [
+  {
+    name: "Eleven providers, one way in",
+    text: "OpenRouter, Amazon Bedrock, the Vercel AI Gateway, Anthropic, OpenAI, Google, Mistral, xAI and NanoGPT all plug in the same way, and each is off until you set its key.",
+  },
+  {
+    name: "Models on your own hardware",
+    text: "Run models through Ollama or any server you run yourself. They sit beside every other provider, and nothing has to leave your machines.",
+  },
+  {
+    name: "A Setup page that never shows your keys",
+    text: "See which providers you reach and what to set for the rest. It shows what's configured, never what your keys hold.",
+  },
+  {
+    name: "Replay, and what it saved",
+    text: "A step can hand back one of its model's recorded answers instead of paying to ask again. Turn it on and the editor starts at 9 slots, so up to 9 answers in 10 are replayed and a fresh one always has a chance. A Replays tab shows what it saved. Benchmarks and experiments never replay.",
+  },
+  {
+    name: "Effort as a variant",
+    text: "Set a step's model and effort in its form. A model at low and at high effort are different candidates, so the optimizer can find out whether you need the thinking.",
+  },
+  {
+    name: "Decision steps",
+    text: "Ask a decision model typed questions and get probabilities back, not prose.",
+  },
+];
+
 const remote16 = [
   {
     name: "Every command, on a remote",
@@ -219,7 +246,10 @@ const features = [
   {
     area: "Models",
     items: [
-      "Hundreds of models through OpenRouter, plus Amazon Bedrock",
+      "11 providers, one way in, including models on your own hardware",
+      "Effort as a variant: a model at low and high effort compete as separate candidates",
+      "Cached tokens priced at their own rates; a document prices what a provider won't",
+      "Embedding models from every provider",
       "An approved model list your organization controls",
       "Mix models step by step: the cheap one where it's enough",
       "Explicit failover to named substitutes if a model goes offline",
@@ -250,6 +280,7 @@ const features = [
     area: "Production",
     items: [
       "Promote, roll back and invoke from the editor or the command line",
+      "Replay: reuse recorded answers and see what it saved, never in benchmarks",
       "A versioned JSON job interface: one request in, one result out",
       "Idempotent invocations, so retries never double-run",
       "Interrupted runs resume where they stopped",
@@ -317,11 +348,13 @@ const comparison = [
   ["Benchmarks, judges and optimization built in", "Separate evaluation tools, bolted on"],
   ["Changes proven on a benchmark before promotion", "Prompt and model swaps go straight to production"],
   ["Mix models per step, with explicit failover", "One provider per app; an outage means downtime"],
+  ["11 providers, and models on your own hardware, plugged in the same way", "A different SDK and a rewrite for each provider"],
   ["Interrupted runs resume from a journal", "Restart from scratch"],
   ["Same engine on a laptop and on AWS", "Separate stories for development and the cloud"],
 ];
 
 const shipped = [
+  { version: "1.7", name: "Eleven model providers, one way in", href: "/news/azathoth-1-7/" },
   { version: "1.6", name: "Remotes your team works on", href: "/news/azathoth-1-6/" },
   { version: "1.5", name: "Optimize and production in the editor", href: "/news/azathoth-1-5/" },
   { version: "1.4", name: "The editor and remotes", href: "/news/azathoth-1-4-0-editor/" },
@@ -333,6 +366,11 @@ const shipped = [
 
 const ahead: { when: string; name: string; text: string; href?: string }[] = [
   {
+    when: "Now building",
+    name: "1.8: memory and agents",
+    text: "A wiki for what an instance knows, and a context that agents live in.",
+  },
+  {
     when: "Out now, for founding teams",
     name: "azathoth-team 0.1.0",
     text: "The team tier, built on 1.6: each person signs in as themselves, holds roles on each remote, and leaves a tamper-evident audit.",
@@ -341,7 +379,6 @@ const ahead: { when: string; name: string; text: string; href?: string }[] = [
 ];
 
 const planned = [
-  { name: "More model providers", text: "Direct APIs to Anthropic, OpenAI, xAI and others, and models you run on your own machines." },
   { name: "Audio and video input", text: "The same evidence trail for recordings that 1.3 brings to documents." },
   { name: "Cthulhu", text: "The paid optimizer that improves prompts, structure and escalation, not just model choice." },
 ];
@@ -374,7 +411,7 @@ const softwareSchema = {
     <Tendrils />
 
     <div class="site-container hero-inner">
-      <p class="eyebrow eyebrow-light">Azathoth {azathoth.version} · a shared Azathoth your team works on</p>
+      <p class="eyebrow eyebrow-light">Azathoth 1.7.0 · 11 model providers, one way in</p>
 
       <h1 class="display">
         Rigorous thinking
@@ -466,7 +503,21 @@ const softwareSchema = {
       </div>
 
       <div class="editor-15">
-        <p class="new-label-15">New in 1.6: remotes</p>
+        <p class="new-label-15">New in 1.7: reach</p>
+        <div class="grid-15">
+          {
+            reach17.map((item) => (
+              <article>
+                <h3>{item.name}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="editor-15">
+        <p class="new-label-15 since-14">Since 1.6: remotes</p>
         <div class="grid-15">
           {
             remote16.map((item) => (
@@ -480,7 +531,7 @@ const softwareSchema = {
       </div>
 
       <div class="editor-15">
-        <p class="new-label-15">Since 1.5</p>
+        <p class="new-label-15 since-14">Since 1.5</p>
         <div class="grid-15">
           {
             editor15.map((item) => (
@@ -1042,6 +1093,16 @@ const softwareSchema = {
           <li>
             <a class="text-link" href={ui.pypiUrl} target="_blank" rel="noreferrer">
               PyPI <span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="text-link" href={azathoth.toolsRepo} target="_blank" rel="noreferrer">
+              azathoth-tools <span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="text-link" href={azathoth.workflowsRepo} target="_blank" rel="noreferrer">
+              azathoth-workflows <span aria-hidden="true">→</span>
             </a>
           </li>
         </ul>

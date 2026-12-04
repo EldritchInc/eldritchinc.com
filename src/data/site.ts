@@ -10,9 +10,10 @@ export const site = {
   booking: "https://calendly.com/orelm23/30min",
   bookingLabel: "Book a 30-minute workflow review",
   githubOrg: "https://github.com/EldritchInc",
+  tagline: "Rigorous thinking for intuition machines.",
 } as const;
 
-const version = "1.6.0";
+const version = "1.7.0";
 
 export const azathoth = {
   version,
@@ -26,7 +27,10 @@ export const azathoth = {
   mcpToolsGuide: "https://github.com/EldritchInc/azathoth/blob/main/docs/mcp-tools.md",
   image: `ghcr.io/eldritchinc/azathoth:${version}`,
   imageNote: "amd64 and arm64, cosign-signed; includes the CLI, queue worker and MCP server",
-  extras: ["documents", "mcp", "postgres", "bedrock", "worker", "otel"],
+  extras: ["documents", "mcp", "remote", "postgres", "bedrock", "worker", "otel"],
+  // Public repositories of tools and workflows, each declaring what it touches.
+  toolsRepo: "https://github.com/EldritchInc/azathoth-tools",
+  workflowsRepo: "https://github.com/EldritchInc/azathoth-workflows",
   // Set to a URL once the 60-second MCP demo exists; the page hides it until then.
   demoVideoUrl: null as string | null,
 } as const;
